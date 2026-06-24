@@ -1,0 +1,73 @@
+.terminal-shell {
+  display: grid;
+  grid-template-rows: 42px 118px minmax(0, 1fr) 32px 44px;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 14px;
+}
+
+.terminal-header {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 18px;
+  border-bottom: 1px solid var(--line);
+  background: var(--panel);
+  padding: 0 14px;
+}
+
+.terminal-brand {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.terminal-prompt {
+  color: var(--accent);
+}
+
+.terminal-version,
+.terminal-workspace {
+  color: var(--muted);
+}
+
+.terminal-workspace {
+  overflow: hidden;
+  text-align: right;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.terminal-output {
+  min-height: 0;
+  border-bottom: 1px solid var(--line);
+  background: var(--panel);
+}
+
+.terminal-main {
+  display: flex;
+  min-height: 0;
+}
+
+@media (max-width: 780px) {
+  .terminal-shell {
+    grid-template-rows: 42px 96px minmax(0, 1fr) 32px 44px;
+  }
+
+  .terminal-header {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+    align-content: center;
+  }
+
+  .terminal-workspace {
+    text-align: left;
+  }
+
+  .library-panel {
+    display: none;
+  }
+}
